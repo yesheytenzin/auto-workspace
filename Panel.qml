@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -69,7 +70,7 @@ Panel {
     property int selectedRow: 0
     property int selectedButton: 0
 
-    readonly property color foreground: Color.foreground
+    readonly property color foreground: Commons.Color.foreground
     readonly property color dim: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.55)
     readonly property string fontFamily: Style.font.family
 
@@ -503,7 +504,7 @@ Panel {
                         Text {
                             textFormat: Text.PlainText
                             text: "󱂬"
-                            color: Color.accent
+                            color: Commons.Color.accent
                             font.family: Style.font.family
                             font.pixelSize: Style.font.display
                         }
@@ -585,7 +586,7 @@ Panel {
                                 verticalPadding: Style.space(9)
                                 placeholderText: "Search installed apps..."
                                 foreground: root.foreground
-                                accent: Color.accent
+                                accent: Commons.Color.accent
                                 font.family: root.fontFamily
                                 text: root.appFilter
                                 onTextChanged: { root.appFilter = text; root.cursorActive = false }
@@ -745,7 +746,7 @@ Panel {
                         textFormat: Text.PlainText
                         visible: root.statusText!==""
                         text: "✓ " + root.statusText
-                        color: Color.accent
+                        color: Commons.Color.accent
                         font.family: root.fontFamily
                         font.pixelSize: Style.font.caption
                         wrapMode: Text.WordWrap
@@ -755,7 +756,7 @@ Panel {
                         textFormat: Text.PlainText
                         visible: root.errorText!==""
                         text: root.errorText
-                        color: Color.urgent || "#ff4444"
+                        color: Commons.Color.urgent || "#ff4444"
                         font.family: root.fontFamily
                         font.pixelSize: Style.font.caption
                         wrapMode: Text.WordWrap
@@ -840,7 +841,7 @@ Panel {
                 cursorRing: true
                 cursorPad: Style.space(3)
                 foreground: root.foreground
-                accent: Color.accent
+                accent: Commons.Color.accent
                 hasCursor: rowSelected && root.selectedButton === 0
                 onHovered: function(on) {
                     if (on) root.setCursor(rowIndex, 0)

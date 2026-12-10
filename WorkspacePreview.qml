@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Mock preview of a workspace's tiling. Geometry mirrors the real Hyprland
@@ -222,7 +223,7 @@ Item {
             Text {
                 textFormat: Text.PlainText
                 text: "WS " + root.workspace
-                color: Color.foreground
+                color: Commons.Color.foreground
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption
                 font.bold: true
@@ -230,7 +231,7 @@ Item {
             Text {
                 textFormat: Text.PlainText
                 text: root.assignedApps.length + " app" + (root.assignedApps.length === 1 ? "" : "s")
-                color: Qt.darker(Color.foreground, 1.3)
+                color: Qt.darker(Commons.Color.foreground, 1.3)
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption - 1
             }
@@ -238,7 +239,7 @@ Item {
                 textFormat: Text.PlainText
                 visible: root.assignedApps.length > 0
                 text: "· " + root.layoutLabel
-                color: Qt.darker(Color.foreground, 1.6)
+                color: Qt.darker(Commons.Color.foreground, 1.6)
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption - 2
                 elide: Text.ElideRight
@@ -260,9 +261,9 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             implicitHeight: width > 0 ? Math.round(width * root.screenAspect) : 92
             radius: Style.cornerRadius
-            color: Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.04)
+            color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.04)
             border.width: 1
-            border.color: Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.12)
+            border.color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.12)
             clip: true
 
             // Empty state
@@ -271,7 +272,7 @@ Item {
                 visible: root.assignedApps.length === 0
                 anchors.centerIn: parent
                 text: "Empty — use + Add to assign apps"
-                color: Qt.darker(Color.foreground, 1.4)
+                color: Qt.darker(Commons.Color.foreground, 1.4)
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption - 1
                 horizontalAlignment: Text.AlignHCenter
@@ -311,9 +312,9 @@ Item {
                             width: scrollingStrip.colW
                             height: scrollingStrip.height
                             radius: Math.max(2, root.tileRadius)
-                            color: modelData.enabled ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.18) : Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.06)
+                            color: modelData.enabled ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.18) : Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.06)
                             border.width: 1
-                            border.color: modelData.enabled ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.45) : Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.15)
+                            border.color: modelData.enabled ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.45) : Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.15)
                             // dim columns peeking past the edges → hints scroll
                             opacity: root.dragging && index === root.dragIndex ? 0.25 : (scrollingStrip.fullyVisible(index) ? 1.0 : 0.55)
                             clip: true
@@ -354,7 +355,7 @@ Item {
                                             textFormat: Text.PlainText
                                             Layout.fillWidth: true
                                             text: modelData.name || "App"
-                                            color: modelData.enabled ? Color.foreground : Qt.darker(Color.foreground, 1.3)
+                                            color: modelData.enabled ? Commons.Color.foreground : Qt.darker(Commons.Color.foreground, 1.3)
                                             font.family: Style.font.family
                                             font.pixelSize: Style.font.caption - 1
                                             font.bold: true
@@ -375,7 +376,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.rightMargin: 2
                         text: "›"
-                        color: Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.45)
+                        color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.45)
                         font.pixelSize: 14
                         font.bold: true
                     }
@@ -392,9 +393,9 @@ Item {
                         width: modelData.w
                         height: modelData.h
                         radius: root.tileRadius
-                        color: modelData.app.enabled ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.18) : Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.06)
+                        color: modelData.app.enabled ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.18) : Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.06)
                         border.width: 1
-                        border.color: modelData.app.enabled ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.45) : Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.15)
+                        border.color: modelData.app.enabled ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.45) : Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.15)
                         clip: true
                         // source slot dims while its tile is being dragged
                         opacity: root.dragging && index === root.dragIndex ? 0.25 : 1.0
@@ -435,7 +436,7 @@ Item {
                                         textFormat: Text.PlainText
                                         Layout.fillWidth: true
                                         text: modelData.app.name || "App"
-                                        color: modelData.app.enabled ? Color.foreground : Qt.darker(Color.foreground, 1.3)
+                                        color: modelData.app.enabled ? Commons.Color.foreground : Qt.darker(Commons.Color.foreground, 1.3)
                                         font.family: Style.font.family
                                         font.pixelSize: Style.font.caption - 1
                                         font.bold: true
@@ -459,9 +460,9 @@ Item {
                     width: Math.max(24, root.dragSourceRect.width)
                     height: Math.max(20, root.dragSourceRect.height)
                     radius: Math.max(2, root.tileRadius)
-                    color: Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.32)
+                    color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.32)
                     border.width: 1
-                    border.color: Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.8)
+                    border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.8)
                     opacity: 0.9
                     ColumnLayout {
                         anchors.centerIn: parent
@@ -479,7 +480,7 @@ Item {
                         Text {
                             textFormat: Text.PlainText
                             text: root.dragApp ? (root.dragApp.name || "App") : ""
-                            color: Color.foreground
+                            color: Commons.Color.foreground
                             font.family: Style.font.family
                             font.pixelSize: Style.font.caption - 1
                             font.bold: true

@@ -8,7 +8,16 @@ BarWidget {
     id: root
     moduleName: "tenzin.auto-workspace"
 
-    implicitWidth: button.implicitWidth
+    // Omarchy 4.5+: vertical bars (left/right). This widget is an icon-only
+    // button, so BarIconButton already squares the slot; observe the host
+    // geometry explicitly so layout stays correct when the bar turns vertical.
+    // fixedEdge is the edge that stays put when the widget grows ("start" /
+    // "end" / "center"); content that grows must extend away from it.
+    readonly property bool isVerticalBar: root.vertical
+    readonly property int hostBarSize: root.barSize
+    readonly property string growEdge: root.fixedEdge
+
+    implicitWidth: root.vertical ? root.barSize : button.implicitWidth
     implicitHeight: button.implicitHeight
 
     readonly property string pluginId: "tenzin.auto-workspace"
